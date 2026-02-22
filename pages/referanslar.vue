@@ -61,34 +61,34 @@
 <script setup>
 const works = [
   {
-    title: 'Şehirler Arası Araç Transferi',
+    title: 'Araç Kurtarma',
     category: 'Oto Çekici',
-    location: 'Mezitli - Pozcu',
-    date: 'Ocak 2026',
-    description: 'Arızalanan binek aracın, yetkili servise hasarsız bir şekilde nakli gerçekleştirilmiştir.',
+    location: 'Mersin',
+    date: '',
+    description: 'Traktör ve otomobil taşıma işlemimiz.',
     image: '/image/resim3.png'
   },
   {
-    title: 'Gece Yarısı Yol Yardım Operasyonu',
+    title: 'Araç Kurtarma',
     category: 'Yol Yardım',
-    location: 'Mezitli Sahil',
-    date: 'Şubat 2026',
-    description: 'Lastik arızası sebebiyle mahsur kalan araca yerinde müdahale edilerek güvenli bölgeye sevki sağlanmıştır.',
+    location: 'Mersin',
+    date: '',
+    description: 'Maddi hasarlı araç taşınma işlemi.',
     image: '/image/resim4.png'
   },
   {
     title: 'Lüks Araç Sevkiyatı',
     category: 'Hassas Taşıma',
-    location: 'Viranşehir',
-    date: 'Şubat 2026',
-    description: 'Sıfır km aracın, bayiden adrese özel ekipmanlar kullanılarak transferi tamamlanmıştır.',
+    location: 'Mersin',
+    date: '',
+    description: 'Araç taşıma işlemi.',
     image: '/image/resim5.png'
   },
   {
-    title: 'Şehirler Arası Araç Transferi',
+    title: 'Sanayiye Araç Teslimi',
     category: 'Oto Çekici',
-    location: 'Mezitli - Pozcu',
-    date: 'Ocak 2026',
+    location: 'Mersin',
+    date: '',
     description: 'Arızalanan binek aracın, yetkili servise hasarsız bir şekilde nakli gerçekleştirilmiştir.',
     image: '/image/resim6.png'
   },
@@ -101,11 +101,11 @@ const works = [
     image: '/image/resim8.png'
   },
   {
-    title: 'Lüks Araç Sevkiyatı',
+    title: 'Vintage Araç Taşıma',
     category: 'Hassas Taşıma',
-    location: 'Viranşehir',
-    date: 'Şubat 2026',
-    description: 'Sıfır km aracın, bayiden adrese özel ekipmanlar kullanılarak transferi tamamlanmıştır.',
+    location: 'Mersin',
+    date: '',
+    description: 'Vintage araçlarınızı güvenle taşıyoruz.',
     image: '/image/resim7.png'
   }
 ]

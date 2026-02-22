@@ -1,10 +1,10 @@
 <template>
   <header class="sticky top-0 z-[999] bg-white border-b border-slate-100">
     
-    <div class="absolute inset-0 pointer-events-none flex justify-between items-center px-4 md:px-8 overflow-hidden select-none">
-      <img src="/image/turk-bayragi.png" alt="TR" class="h-10 md:h-14 w-auto object-contain opacity-20" />
-      <img src="/image/ataturk.png" alt="ATATURK" class="h-10 md:h-14 w-auto object-contain opacity-20" />
-    </div>
+    <div class="absolute inset-0 pointer-events-none hidden md:flex justify-between items-center px-8 overflow-hidden select-none">
+  <img src="/image/turk-bayragi.png" alt="TR" class="h-14 w-auto object-contain opacity-100" />
+  <img src="/image/ataturk.png" alt="ATATURK" class="h-14 w-auto object-contain opacity-100" />
+</div>
 
     <nav class="relative z-[1000] max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
       
