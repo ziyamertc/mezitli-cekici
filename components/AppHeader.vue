@@ -117,13 +117,14 @@ const closeMenu = () => {
 const updateScrollLock = () => {
   if (isMenuOpen.value) {
     document.body.style.overflow = 'hidden'
-    document.body.style.touchAction = 'none' 
+    document.body.style.touchAction = 'none' // Mobil kaydırmayı tamamen keser
   } else {
     document.body.style.overflow = ''
     document.body.style.touchAction = ''
   }
 }
 
+// Rota değişiminde her şeyi sıfırla
 watch(() => useRoute().path, () => {
   closeMenu()
 })

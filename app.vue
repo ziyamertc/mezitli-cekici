@@ -6,10 +6,10 @@
       <NuxtPage />
     </main>
 
-   <a 
+    <a 
       href="https://wa.me/905403003020?text=Merhaba, Mezitli Çekici hizmetiniz hakkında bilgi almak istiyorum." 
       target="_blank" 
-      class="fixed bottom-28 right-6 md:bottom-10 md:right-10 z-[60] bg-[#25D366] text-white p-4 md:p-5 rounded-2xl shadow-[0_10px_30px_rgba(37,211,102,0.4)] hover:scale-110 active:scale-95 transition-all flex items-center justify-center group"
+      class="fixed bottom-28 right-6 md:bottom-10 md:right-10 z-[40] bg-[#25D366] text-white p-4 md:p-5 rounded-2xl shadow-[0_10px_30px_rgba(37,211,102,0.4)] hover:scale-110 active:scale-95 transition-all flex items-center justify-center group"
       aria-label="WhatsApp"
     >
       <svg 
@@ -25,7 +25,7 @@
       </span>
     </a>
 
-    <div class="md:hidden fixed bottom-0 left-0 right-0 z-[55] p-4 bg-white/80 backdrop-blur-lg border-t border-slate-200 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-[40] p-4 bg-white/80 backdrop-blur-lg border-t border-slate-200 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
       <a href="tel:+905403003020" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black text-lg flex items-center justify-center gap-3 shadow-xl shadow-blue-600/30 active:bg-blue-700 transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
