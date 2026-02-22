@@ -9,8 +9,8 @@
     <nav class="relative z-[1000] max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
       
       <NuxtLink to="/" class="flex items-center gap-3 group pointer-events-auto">
-        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg">
-          M
+        <div class="w-12 h-10  rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg">
+          <img src="/image/logo.png" alt="Mezitli Çekici">
         </div>
         <div class="flex flex-col">
           <h1 class="text-lg font-black tracking-tighter text-slate-900 leading-none uppercase">Mezitli Çekici</h1>

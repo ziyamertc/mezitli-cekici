@@ -4,8 +4,8 @@
       
       <div class="col-span-1 lg:col-span-1">
         <div class="flex items-center gap-2 mb-6">
-          <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold">M</div>
-          <span class="text-white font-bold text-xl tracking-tight">MEZİTLİ ÇEKİCİ</span>
+          <div class="w-15 h-15 rounded flex items-center justify-center text-white font-bold"> <img src="/image/logo.png" alt=""></div>
+          <span class="text-white font-bold text-xl tracking-tight"></span>
         </div>
         <p class="text-sm leading-relaxed mb-6">
           Mersin ve Mezitli bölgesinde 7/24 profesyonel oto çekici, yol yardım ve araç kurtarma hizmetleri sunuyoruz. Güvenilir ve hızlı çözümün adresi.
