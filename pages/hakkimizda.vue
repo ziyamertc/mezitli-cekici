@@ -34,7 +34,7 @@
               Mezitli Çekici, kurulduğu günden bu yana Mersin ve çevre ilçelerinde sürücülere profesyonel oto kurtarma desteği sağlamaktadır. Marka, her çağrıyı sadece bir taşıma işi olarak değil, bir güvenlik sorumluluğu olarak ele almaktadır.
             </p>
             <p class="bg-slate-50 p-6 rounded-2xl border-l-4 border-slate-900 italic text-slate-700">
-              "Teknoloji odaklı araç filosu ve sektörel uzmanlığı ile binek, ticari veya motosiklet fark etmeksizin tüm araçlar, hasarsız taşıma prensibiyle hedeflenen noktaya ulaştırılmaktadır."
+              "Teknoloji odaklı araç ve sektörel uzmanlığı ile binek, ticari veya motosiklet fark etmeksizin tüm araçlar, hasarsız taşıma prensibiyle hedeflenen noktaya ulaştırılmaktadır."
             </p>
           </div>
         </div>
