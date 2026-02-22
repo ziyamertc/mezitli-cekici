@@ -96,7 +96,7 @@ const works = [
     title: 'Gece Yarısı Yol Yardım Operasyonu',
     category: 'Yol Yardım',
     location: 'Mezitli Sahil',
-    date: 'Şubat 2026',
+    date: '',
     description: 'Lastik arızası sebebiyle mahsur kalan araca yerinde müdahale edilerek güvenli bölgeye sevki sağlanmıştır.',
     image: '/image/resim8.png'
   },
