@@ -56,6 +56,70 @@
 </template>
 
 <script setup>
+
+useHead({
+  title: 'Mezitli Çekici | 7/24 Oto Kurtarma, Yol Yardım – Mezitli, Toroslar, Akdeniz, Yenişehir, Tarsus',
+  meta: [
+    {
+      name: 'description',
+      content: 'Mersin genelinde 7/24 acil çekici ve oto kurtarma hizmeti. Mezitli, Toroslar, Yenişehir, Akdeniz, Tarsus, Erdemli, Silifke, Anamur, Mut ve tüm ilçelerde hızlı yol yardım, araç çekme ve en yakın çekici hizmeti.'
+    },
+    {
+      name: 'keywords',
+      content: 'Mersin çekici, En uygun çekici, uygun fiyatlı çekici, Mersin oto kurtarma, Mersin yol yardım, Mezitli çekici, Toroslar çekici, Kuyuluk çekici, Kuyuluk oto çekici,Kuyuluk oto kurtarma,Davultepe çekici,Davultepe oto çekici,Davultepe oto kurtarma, Özbay Kurtarma, Ramazan Özbay,Ramazan Özbay Kurtarma, En yakın çekici, En yakın oto çekici, 2.çevre yolu çekici,Huzurkent çekici,Yenişehir çekici, Akdeniz çekici, Tarsus çekici, Erdemli çekici, Silifke çekici, Anamur çekici, Mut çekici, 7/24 çekici Mersin, acil çekici, en yakın çekici, araç çekme hizmeti, oto kurtarma Mersin, yol yardım Mersin'
+    },
+
+    // Open Graph
+    { property: 'og:title', content: 'Mersin 7/24 Çekici ve Oto Kurtarma Hizmeti' },
+    { property: 'og:description', content: 'Mezitli, Toroslar, Yenişehir ve tüm Mersin ilçelerinde hızlı ve güvenilir çekici hizmeti.' },
+    { property: 'og:type', content: 'website' },
+    { property: 'og:url', content: 'https://mezitlicekici.com' },
+
+    // Twitter
+    { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:title', content: 'Mezitli Çekici – 7/24 Oto Kurtarma' },
+    { name: 'twitter:description', content: 'Mersin ve tüm ilçelerinde en yakın çekici ve acil yol yardım hizmeti.' }
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://mezitlicekici.com' }
+  ],
+  script: [
+    {
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Mezitli Çekici",
+        "image": "https://mezitlicekici.com/logo.png",
+        "@id": "https://mezitlicekici.com",
+        "url": "https://mezitlicekici.com",
+        "telephone": "+905403003020",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mersin",
+          "addressCountry": "TR"
+        },
+        "areaServed": [
+          "Mezitli",
+          "Toroslar",
+          "Yenişehir",
+          "Akdeniz",
+          "Tarsus",
+          "Erdemli",
+          "Silifke",
+          "Anamur",
+          "Mut",
+          "Bozyazı",
+          "Aydıncık",
+          "Gülnar",
+          "Çamlıyayla"
+        ],
+        "openingHours": "Mo-Su 00:00-23:59"
+      })
+    }
+  ]
+})
+
 const features = [
   { icon: '🚀', title: 'Hızlı Ulaşım', desc: 'Mezitli’nin her noktasına ortalama 15-20 dakikada ulaşıyoruz.' },
   { icon: '💰', title: 'Uygun Fiyat', desc: 'Kaliteli hizmeti en ekonomik fiyat garantisiyle sunuyoruz.' },
