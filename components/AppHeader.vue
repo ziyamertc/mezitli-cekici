@@ -1,97 +1,121 @@
 <template>
-  <header class="sticky top-0 z-[100] bg-white/95 backdrop-blur-md border-b border-slate-100">
-    <nav class="relative z-[110] max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
-       <button 
+  <header class="sticky top-0 z-[999] bg-white border-b border-slate-100">
+    
+    <div class="absolute inset-0 pointer-events-none flex justify-between items-center px-4 md:px-8 overflow-hidden select-none">
+      <img src="/image/turk-bayragi.png" alt="TR" class="h-10 md:h-14 w-auto object-contain opacity-20" />
+      <img src="/image/ataturk.png" alt="ATATURK" class="h-10 md:h-14 w-auto object-contain opacity-20" />
+    </div>
+
+    <nav class="relative z-[1000] max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      
+      <NuxtLink to="/" class="flex items-center gap-3 group pointer-events-auto">
+        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg">
+          M
+        </div>
+        <div class="flex flex-col">
+          <h1 class="text-lg font-black tracking-tighter text-slate-900 leading-none uppercase">Mezitli Çekici</h1>
+          <span class="text-[10px] font-bold text-blue-600 tracking-widest leading-none mt-1 uppercase">Oto Kurtarma</span>
+        </div>
+      </NuxtLink>
+
+      <div class="hidden lg:flex items-center gap-8">
+        <NuxtLink 
+          v-for="item in menuItems" 
+          :key="item.path" 
+          :to="item.path"
+          class="text-sm font-black text-slate-600 hover:text-blue-600 transition-colors uppercase"
+          active-class="text-blue-600"
+        >
+          {{ item.name }}
+        </NuxtLink>
+      </div>
+
+      <div class="flex items-center gap-3 relative z-[1001]">
+        <a 
+          href="tel:+905403003020" 
+          class="bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-black flex items-center gap-2 shadow-md active:scale-95 transition-transform"
+        >
+          <span class="hidden md:inline">0540 300 30 20</span>
+          <span class="md:hidden uppercase text-[11px]">Ara</span>
+        </a>
+
+        <button 
           @click.stop="toggleMenu" 
           type="button"
-          class="md:hidden p-3 -mr-2 text-slate-900 bg-slate-100 rounded-xl active:bg-slate-200 transition-colors pointer-events-auto relative z-[130]"
+          class="lg:hidden p-3 bg-slate-100 text-slate-900 rounded-xl active:bg-slate-200 pointer-events-auto"
         >
-          <svg v-if="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-7 6h7" />
+          <svg v-if="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path d="M4 6h16M4 12h16m-7 6h7" />
           </svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+          <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
+      </div>
     </nav>
 
-    <Transition name="mobile-menu">
-      <div v-if="isMenuOpen" class="fixed inset-0 z-[120] md:hidden bg-white flex flex-col">
-        <div class="flex flex-col h-full pt-28 pb-10 px-6 overflow-y-auto">
-          <div class="flex flex-col gap-6">
-            <NuxtLink 
-              v-for="item in menuItems" 
-              :key="item.path" 
-              :to="item.path"
-              @click="closeMenu"
-              class="text-3xl font-black text-slate-900 border-b border-slate-50 pb-4 flex justify-between items-center"
-            >
-              {{ item.name }}
-              <span class="text-blue-600 text-xl">→</span>
-            </NuxtLink>
-          </div>
-          
-          <div class="mt-auto">
-            <a href="tel:+905403003020" class="w-full bg-blue-600 text-white py-5 rounded-2xl font-black text-xl flex items-center justify-center gap-3 shadow-2xl">
-              📞 HEMEN YARDIM ÇAĞIR
-            </a>
-          </div>
+    <Transition name="slide">
+      <div v-if="isMenuOpen" class="fixed inset-0 z-[1100] bg-white flex flex-col lg:hidden">
+        <div class="flex items-center justify-between px-6 py-5 border-b border-slate-100">
+           <span class="font-black text-blue-600 uppercase tracking-widest">MENÜ</span>
+           <button @click="toggleMenu" class="p-2 bg-slate-100 rounded-full text-slate-900">
+             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+               <path d="M6 18L18 6M6 6l12 12" />
+             </svg>
+           </button>
+        </div>
+
+        <div class="flex flex-col p-8 gap-8">
+          <NuxtLink 
+            v-for="item in menuItems" 
+            :key="item.path" 
+            :to="item.path"
+            @click="toggleMenu"
+            class="text-4xl font-black text-slate-900 hover:text-blue-600 transition-colors"
+          >
+            {{ item.name }}
+          </NuxtLink>
+        </div>
+
+        <div class="mt-auto p-6">
+           <a href="tel:+905403003020" class="w-full bg-blue-600 text-white py-6 rounded-2xl font-black text-xl flex items-center justify-center gap-4 shadow-2xl">
+             📞 HEMEN YARDIM AL
+           </a>
         </div>
       </div>
     </Transition>
   </header>
 </template>
 
-<style scoped>
-/* Transition animasyonlarını manuel CSS ile daha garanti hale getirdik */
-.mobile-menu-enter-active,
-.mobile-menu-leave-active {
-  transition: all 0.3s ease-in-out;
-}
-
-.mobile-menu-enter-from,
-.mobile-menu-leave-to {
-  opacity: 0;
-  transform: translateX(100%);
-}
-
-.router-link-active {
-  color: #2563eb;
-}
-</style>
-
 <script setup>
 const isMenuOpen = ref(false)
 
 const menuItems = [
-  { name: 'Ana Sayfa', path: '/' },
+  { name: 'Anasayfa', path: '/' },
   { name: 'Hakkımızda', path: '/hakkimizda' },
-  { name: 'Hizmetlerimiz', path: '/hizmetler' },
+  { name: 'Hizmetler', path: '/hizmetler' },
   { name: 'Referanslar', path: '/referanslar' }
 ]
 
 const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value
-  updateScrollLock()
+  document.body.style.overflow = isMenuOpen.value ? 'hidden' : ''
 }
 
-const closeMenu = () => {
-  isMenuOpen.value = false
-  updateScrollLock()
-}
-
-const updateScrollLock = () => {
-  if (isMenuOpen.value) {
-    document.body.style.overflow = 'hidden'
-    document.body.style.touchAction = 'none' // Mobil kaydırmayı tamamen keser
-  } else {
-    document.body.style.overflow = ''
-    document.body.style.touchAction = ''
-  }
-}
-
-// Rota değişiminde her şeyi sıfırla
 watch(() => useRoute().path, () => {
-  closeMenu()
+  isMenuOpen.value = false
+  document.body.style.overflow = ''
 })
 </script>
+
+<style scoped>
+.slide-enter-active, .slide-leave-active {
+  transition: all 0.4s ease-in-out;
+}
+.slide-enter-from, .slide-leave-to {
+  transform: translateX(100%);
+}
+.router-link-active {
+  color: #2563eb !important;
+}
+</style>
