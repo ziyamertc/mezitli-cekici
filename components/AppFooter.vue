@@ -39,6 +39,7 @@
           <li><NuxtLink to="/hizmetler" class="hover:text-blue-500 transition-colors">Oto Çekici</NuxtLink></li>
           <li><NuxtLink to="/hizmetler" class="hover:text-blue-500 transition-colors">Yol Yardım</NuxtLink></li>
           <li><NuxtLink to="/hizmetler" class="hover:text-blue-500 transition-colors">Motosiklet Taşıma</NuxtLink></li>
+          
         </ul>
       </div>
 
@@ -47,6 +48,7 @@
         <ul class="space-y-3 text-sm">
           <li><NuxtLink to="/" class="hover:text-blue-500 transition-colors">Ana Sayfa</NuxtLink></li>
           <li><NuxtLink to="/hakkimizda" class="hover:text-blue-500 transition-colors">Hakkımızda</NuxtLink></li>
+          <li><NuxtLink to="/hizmetler" class="hover:text-blue-500 transition-colors">Hizmetler</NuxtLink></li>
           <li><NuxtLink to="/referanslar" class="hover:text-blue-500 transition-colors">Referanslar</NuxtLink></li>
         </ul>
       </div>
