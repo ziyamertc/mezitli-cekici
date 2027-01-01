@@ -1,70 +1,141 @@
 <template>
-  <div class="bg-slate-50 min-h-screen pb-20">
-    <section class="bg-slate-900 py-20 px-6">
-      <div class="max-w-7xl mx-auto text-center">
-        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Profesyonel Hizmetlerimiz</h1>
-        <p class="text-slate-400 max-w-2xl mx-auto text-lg">
-          Mersin genelinde her türlü araç ve durum için donanımlı araçlarımızla 7/24 hizmetinizdeyiz.
-        </p>
-      </div>
-    </section>
+  <div>
+    <PageHero
+      eyebrow="Hizmetlerimiz"
+      current="Hizmetler"
+      description="Mersin genelinde farklı araç ve ihtiyaç durumlarına yönelik platformlu çekici ve yol yardım hizmetleri sunuyoruz."
+    >
+      Çekici ve <span class="text-amber-400">yol yardım</span> hizmetleri
+    </PageHero>
 
-    <section class="py-16 px-6">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div v-for="service in services" :key="service.title" 
-             class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
-          <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-4xl mb-6 group-hover:bg-blue-600 group-hover:scale-110 transition-all">
-            {{ service.icon }}
+    <!-- HİZMET DETAYLARI -->
+    <section class="py-16 md:py-24">
+      <div class="container-x">
+        <div class="border-t border-slate-950/15">
+          <article
+            v-for="(service, index) in services"
+            :id="service.slug"
+            :key="service.slug"
+            class="grid scroll-mt-28 gap-6 border-b border-slate-950/15 py-10 lg:grid-cols-12 lg:gap-10"
+          >
+            <div class="lg:col-span-4">
+              <span class="font-mono text-[11px] font-medium tracking-[0.18em] text-amber-700">
+                Hizmet <span class="num text-[15px]">0{{ index + 1 }}</span>
+              </span>
+              <h2 class="display mt-3 text-3xl text-slate-950 md:text-4xl">
+                {{ service.title }}
+              </h2>
+            </div>
+
+            <div class="lg:col-span-8">
+              <p class="text-base leading-relaxed text-slate-600">{{ service.desc }}</p>
+              <ul class="mt-5 grid gap-x-8 sm:grid-cols-2">
+                <li
+                  v-for="feature in service.features"
+                  :key="feature"
+                  class="flex items-center gap-3 border-b border-slate-950/10 py-2.5 text-sm font-medium text-slate-800"
+                >
+                  <span class="h-px w-3 shrink-0 bg-amber-500" aria-hidden="true"></span>
+                  {{ feature }}
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- ÖZEL TALEPLER -->
+        <div class="mt-16 grid gap-10 border-t-2 border-slate-950 pt-10 lg:grid-cols-12 lg:gap-14">
+          <div class="lg:col-span-5">
+            <span class="eyebrow">
+              <span class="h-px w-8 bg-amber-500" aria-hidden="true"></span>
+              Özel Talepler
+            </span>
+            <h2 class="display mt-3 text-3xl text-slate-950 md:text-4xl">
+              Aradığınız hizmeti bulamadınız mı?
+            </h2>
+            <p class="mt-4 leading-relaxed text-slate-600">
+              Standart hizmetlerimizin dışındaki taşıma ve kurtarma talepleriniz için bize ulaşın; durumunuza
+              uygun çözümü ve net fiyatı birlikte belirleyelim.
+            </p>
+
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a :href="`tel:${site.phone}`" class="btn btn-primary px-7 py-4">
+                <AppIcon name="phone" size="h-4 w-4" />
+                <span class="num text-[15px]">{{ site.phoneDisplay }}</span>
+              </a>
+              <a
+                :href="whatsappUrl('Merhaba, özel bir taşıma talebim var: ')"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline px-7 py-4"
+              >
+                <AppIcon name="whatsapp" size="h-4 w-4 text-[#0E7A3C]" />
+                WhatsApp'tan Teklif Al
+              </a>
+            </div>
           </div>
-          <h3 class="text-xl font-bold mb-4 text-slate-900 border-b border-slate-50 pb-2">{{ service.title }}</h3>
-          <p class="text-slate-500 text-sm leading-relaxed mb-6 h-12 overflow-hidden">{{ service.desc }}</p>
-          <ul class="space-y-3">
-            <li v-for="item in service.sub" :key="item" class="flex items-center gap-3 text-xs font-semibold text-slate-600">
-              <span class="w-2 h-2 bg-blue-500 rounded-full shadow-[0_0_8px_rgba(59,130,246,0.5)]"></span> 
-              {{ item }}
+
+          <ul class="grid gap-0 sm:grid-cols-3 sm:gap-6 lg:col-span-7">
+            <li
+              v-for="(item, index) in specialRequests"
+              :key="item.title"
+              class="border-t border-slate-950/15 py-5 sm:border-t-0 sm:border-l sm:border-slate-950/15 sm:pl-5 sm:first:border-l-0 sm:first:pl-0"
+            >
+              <span class="num text-lg leading-none text-amber-700">
+                0{{ index + 1 }}
+              </span>
+              <h3 class="mt-2 font-display text-lg font-black uppercase leading-tight text-slate-950">
+                {{ item.title }}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ item.desc }}</p>
             </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="px-6">
-      <div class="max-w-5xl mx-auto bg-gradient-to-r from-blue-600 to-blue-700 rounded-[2rem] p-10 md:p-16 text-center text-white shadow-2xl shadow-blue-200">
-        <h2 class="text-3xl md:text-4xl font-bold mb-6">İhtiyacınız Olan Hizmeti Bulamadınız mı?</h2>
-        <p class="mb-10 text-blue-100 text-lg">Özel taşıma talepleriniz için bize ulaşın, anında fiyat teklifi verelim.</p>
-        <a href="tel:+905403003020" class="bg-white text-blue-700 px-12 py-4 rounded-2xl font-black text-xl hover:bg-slate-100 transition-all shadow-lg active:scale-95 inline-flex items-center gap-3">
-          📞 0540 300 30 20
-        </a>
-      </div>
-    </section>
+    <StepsSection />
+    <CtaBand text="Hizmetlerimiz ve fiyatlar hakkında bilgi almak için bize 7/24 ulaşabilirsiniz. Talebinize uygun çözümü birlikte belirleyelim." />
   </div>
 </template>
 
-<script setup>
-const services = [
-  { 
-    icon: '🚗', 
-    title: 'Oto Çekici', 
-    desc: 'Binek ve hafif ticari araçlarınız için şehir içi ve şehirler arası profesyonel taşıma.',
-    sub: ['7/24 Acil Çekici', 'Hasarsız Taşıma Garantisi', 'Şehirler Arası Nakil']
+<script setup lang="ts">
+import { site, whatsappUrl, services } from '~/utils/site'
+
+const specialRequests = [
+  {
+    title: 'Traktör ve Tarım Aracı Taşıma',
+    desc: 'Traktör ve ağır ekipmanlarınız için uygun taşıma planlaması yapıyoruz.'
   },
-  { 
-    icon: '🏍️', 
-    title: 'Motosiklet Taşıma', 
-    desc: 'Motosikletinize özel ekipmanlarımızla güvenli ve sarsıntısız transfer sağlıyoruz.',
-    sub: ['Özel Sabitleme Aparatları', 'Hızlı Teslimat', 'Tüm Model Uyumluluğu']
+  {
+    title: 'Kurumsal Filo & Servis Teslimi',
+    desc: 'İşletmeler ve servisler için düzenli araç taşıma desteği sağlıyoruz.'
   },
-  { 
-    icon: '🔋', 
-    title: 'Yol Yardım', 
-    desc: 'Akü takviyesi, lastik değişimi veya yakıt bitmesi gibi durumlarda yerinde müdahale.',
-    sub: ['Akü Takviye (Jump Start)', 'Yerinde Lastik Değişimi', 'Kapı Açma Hizmeti']
-  },
-  { 
-    icon: '🏖️', 
-    title: 'Tatil Bölgesi Desteği', 
-    desc: 'Mersin sahilleri ve yayla yollarında konumunuza en yakın çekiciyi yönlendiriyoruz.',
-    sub: ['Konumla Hızlı Bulma', 'Yayla Yolları Erişimi', 'Turistik Bölge Desteği']
+  {
+    title: 'Galeri, Otopark ve Şehir Dışı Teslim',
+    desc: 'Aracınızı istediğiniz adrese planlı ve güvenli şekilde ulaştırıyoruz.'
   }
 ]
+
+useHead({
+  title: 'Hizmetlerimiz | Mezitli Çekici – 7/24 Oto Çekici ve Yol Yardım',
+  meta: [
+    {
+      name: 'description',
+      content:
+        "Mezitli çekici hizmetleri: oto çekici, motosiklet taşıma, yol yardım, kaza kurtarma, hassas ve lüks araç taşıma, şehirler arası nakliye. 7/24 hizmet: 0540 300 30 20."
+    },
+    {
+      property: 'og:title',
+      content: 'Hizmetlerimiz | Mezitli Çekici – 7/24 Oto Çekici ve Yol Yardım'
+    },
+    {
+      property: 'og:description',
+      content: 'Oto çekici, yol yardım, motosiklet taşıma, kaza kurtarma ve şehirler arası araç nakli hizmetleri.'
+    },
+    { property: 'og:url', content: `${site.domain}/hizmetler` },
+    { name: 'twitter:title', content: 'Hizmetlerimiz | Mezitli Çekici' }
+  ],
+  link: [{ rel: 'canonical', href: `${site.domain}/hizmetler` }]
+})
 </script>

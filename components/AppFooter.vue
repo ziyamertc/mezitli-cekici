@@ -1,79 +1,130 @@
 <template>
-  <footer class="bg-slate-950 text-slate-400 py-16 px-6 border-t border-slate-900">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-      
-      <div class="col-span-1 lg:col-span-1">
-        <div class="flex items-center gap-2 mb-6">
-          <div class="w-15 h-15 rounded flex items-center justify-center text-white font-bold"> <img src="/image/logo.png" alt=""></div>
-          <span class="text-white font-bold text-xl tracking-tight"></span>
-        </div>
-        <p class="text-sm leading-relaxed mb-6">
-          Mersin ve Mezitli bölgesinde 7/24 profesyonel oto çekici, yol yardım ve araç kurtarma hizmetleri sunuyoruz. Güvenilir ve hızlı çözümün adresi.
-        </p>
-        <div class="flex gap-4">
-  <a 
-    href="https://instagram.com/ramazanozbay33" 
-    target="_blank" 
-    class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-[#E1306C] transition-all duration-300 shadow-lg group"
-  >
-    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-white group-hover:scale-110 transition-transform" viewBox="0 0 448 512">
-      <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
-    </svg>
-  </a>
+  <footer class="relative bg-slate-950 text-white">
+    <div class="hazard h-1" aria-hidden="true"></div>
 
-  <a 
-    href="https://www.facebook.com/ramazan.ozbay.715032" 
-    target="_blank" 
-    class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-[#1877F2] transition-all duration-300 shadow-lg group"
-  >
-    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-white group-hover:scale-110 transition-transform" viewBox="0 0 320 512">
-      <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/>
-    </svg>
-  </a>
-</div>
-      </div>
-
-      <div>
-        <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Hizmet Alanları</h4>
-        <ul class="space-y-3 text-sm">
-          <li><NuxtLink to="/hizmetler" class="hover:text-blue-500 transition-colors">Oto Çekici</NuxtLink></li>
-          <li><NuxtLink to="/hizmetler" class="hover:text-blue-500 transition-colors">Yol Yardım</NuxtLink></li>
-          <li><NuxtLink to="/hizmetler" class="hover:text-blue-500 transition-colors">Motosiklet Taşıma</NuxtLink></li>
-          
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Kurumsal</h4>
-        <ul class="space-y-3 text-sm">
-          <li><NuxtLink to="/" class="hover:text-blue-500 transition-colors">Ana Sayfa</NuxtLink></li>
-          <li><NuxtLink to="/hakkimizda" class="hover:text-blue-500 transition-colors">Hakkımızda</NuxtLink></li>
-          <li><NuxtLink to="/hizmetler" class="hover:text-blue-500 transition-colors">Hizmetler</NuxtLink></li>
-          <li><NuxtLink to="/referanslar" class="hover:text-blue-500 transition-colors">Referanslar</NuxtLink></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Bize Ulaşın</h4>
-        <div class="space-y-4">
-          <div class="flex items-start gap-3">
-            <span class="text-blue-500 mt-1">📍</span>
-            <p class="text-sm">Mezitli, Mersin <br /> <span class="text-xs text-slate-500">7/24 Hizmet Bölgesi</span></p>
-          </div>
-          <div class="flex items-center gap-3">
-            <span class="text-blue-500">📞</span>
-            <a href="tel:+905403003020" class="text-sm font-bold text-white hover:text-blue-500 transition-colors">0540 300 30 20</a>
+    <div class="container-x pt-16 pb-28 lg:pt-20 lg:pb-16">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <!-- Marka -->
+        <div class="lg:col-span-4">
+          <BrandLogo size="lg" />
+          <p class="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
+            Mezitli merkezli hizmetimizle Mersin ve tüm ilçelerinde 7/24 oto çekici, yol yardım ve araç kurtarma
+            desteği sunuyoruz.
+          </p>
+          <div class="mt-7 flex gap-2.5">
+            <a
+              :href="site.instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram sayfamız"
+              class="flex h-10 w-10 items-center justify-center border border-white/20 text-white/80 transition-colors hover:border-amber-500 hover:text-amber-400"
+            >
+              <AppIcon name="instagram" size="h-[17px] w-[17px]" />
+            </a>
+            <a
+              :href="site.facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook sayfamız"
+              class="flex h-10 w-10 items-center justify-center border border-white/20 text-white/80 transition-colors hover:border-amber-500 hover:text-amber-400"
+            >
+              <AppIcon name="facebook" size="h-[17px] w-[17px]" />
+            </a>
+            <a
+              :href="whatsappUrl('Merhaba, Mezitli Çekici hizmeti hakkında bilgi almak istiyorum.')"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp ile yazın"
+              class="flex h-10 w-10 items-center justify-center border border-white/20 text-white/80 transition-colors hover:border-amber-500 hover:text-amber-400"
+            >
+              <AppIcon name="whatsapp" size="h-[17px] w-[17px]" />
+            </a>
           </div>
         </div>
-      </div>
-    </div>
 
-    <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] uppercase tracking-widest font-semibold">
-      <p>© 2026 Mezitli Çekici - Tüm Hakları Saklıdır.</p>
-      <div class="flex gap-6">
-        <NuxtLink to="/gizlilik-politikasi" class="hover:text-white transition-colors">KVKK ve Gizlilik Politikası</NuxtLink>
-        <NuxtLink to="https://www.instagram.com/ziyamertc/" class="hover:text-white transition-colors">@ziyamertc</NuxtLink>
+        <!-- Hizmetler -->
+        <div class="lg:col-span-3">
+          <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-500">
+            Hizmetlerimiz
+          </h2>
+          <ul class="mt-5 space-y-3 text-sm text-white/65">
+            <li v-for="service in services" :key="service.slug">
+              <NuxtLink
+                :to="`/hizmetler#${service.slug}`"
+                class="transition-colors hover:text-amber-400"
+              >
+                {{ service.title }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kurumsal -->
+        <div class="lg:col-span-2">
+          <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-500">
+            Kurumsal
+          </h2>
+          <ul class="mt-5 space-y-3 text-sm text-white/65">
+            <li v-for="item in navItems" :key="item.path">
+              <NuxtLink :to="item.path" class="transition-colors hover:text-amber-400">
+                {{ item.name }}
+              </NuxtLink>
+            </li>
+            <li>
+              <NuxtLink to="/gizlilik-politikasi" class="transition-colors hover:text-amber-400">
+                Gizlilik Politikası
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+
+        <!-- İletişim -->
+        <div class="lg:col-span-3">
+          <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-500">
+            Bize Ulaşın
+          </h2>
+          <a
+            :href="`tel:${site.phone}`"
+            class="mt-5 block border-y border-white/10 py-5 transition-colors hover:text-amber-400"
+          >
+            <span class="block font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+              7/24 Acil Hat
+            </span>
+            <span class="num mt-2 block text-[32px] leading-none">
+              {{ site.phoneDisplay }}
+            </span>
+          </a>
+
+          <dl class="mt-5 space-y-4 text-sm text-white/65">
+            <div>
+              <dt class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">Konum</dt>
+              <dd class="mt-1">Mezitli, Mersin — tüm ilçeler ve şehirler arası</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">Çalışma Saatleri</dt>
+              <dd class="mt-1">Haftanın 7 günü, 24 saat</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div
+        class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 font-mono text-[11px] uppercase tracking-[0.14em] text-white/50 md:flex-row"
+      >
+        <p>© {{ year }} Mezitli Çekici — Tüm hakları saklıdır.</p>
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <NuxtLink to="/gizlilik-politikasi" class="transition-colors hover:text-white">
+            KVKK ve Gizlilik Politikası
+          </NuxtLink>
+          <span>Mezitli / Mersin</span>
+        </div>
       </div>
     </div>
   </footer>
 </template>
+
+<script setup lang="ts">
+import { site, navItems, services, whatsappUrl } from '~/utils/site'
+
+const year = new Date().getFullYear()
+</script>

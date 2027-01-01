@@ -1,121 +1,184 @@
 <template>
-  <header class="sticky top-0 z-[999] bg-white border-b border-slate-100">
-    
-    <div class="absolute inset-0 pointer-events-none hidden md:flex justify-between items-center px-8 overflow-hidden select-none">
-  <img src="/image/turk-bayragi.png" alt="TR" class="h-14 w-auto object-contain opacity-100" />
-  <img src="/image/ataturk.png" alt="ATATURK" class="h-14 w-auto object-contain opacity-100" />
-</div>
+  <header class="sticky top-0 z-50 bg-slate-950 text-white">
+    <div class="hazard h-1" aria-hidden="true"></div>
 
-    <nav class="relative z-[1000] max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-      
-      <NuxtLink to="/" class="flex items-center gap-3 group pointer-events-auto">
-        <div class="w-12 h-10 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg">
-          <img src="/image/logo.png" alt="Mezitli Çekici">
-        </div>
-        <div class="flex flex-col">
-          <h1 class="text-lg font-black tracking-tighter text-slate-900 leading-none uppercase">Mezitli Çekici</h1>
-          <span class="text-[10px] font-bold text-blue-600 tracking-widest leading-none mt-1 uppercase">Oto Kurtarma</span>
-        </div>
-      </NuxtLink>
+    <nav class="container-x flex h-[70px] items-center justify-between gap-2 sm:gap-6 md:h-[80px]" aria-label="Ana menü">
+      <BrandLogo />
 
-      <div class="hidden lg:flex items-center gap-8">
-        <NuxtLink 
-          v-for="item in menuItems" 
-          :key="item.path" 
-          :to="item.path"
-          class="text-sm font-black text-slate-600 hover:text-blue-600 transition-colors uppercase"
-          active-class="text-blue-600"
+      <ul class="hidden h-full items-stretch lg:flex">
+        <li v-for="item in navItems" :key="item.path" class="flex">
+          <NuxtLink
+            :to="item.path"
+            class="relative flex items-center border-b-2 px-4 font-mono text-[12px] font-medium uppercase tracking-[0.14em] transition-colors xl:px-5"
+            :class="
+              isActive(item.path)
+                ? 'border-amber-500 text-white'
+                : 'border-transparent text-white/60 hover:text-white'
+            "
+          >
+            {{ item.name }}
+          </NuxtLink>
+        </li>
+      </ul>
+
+      <div class="header-actions flex shrink-0 items-center gap-2">
+        <a
+          :href="`tel:${site.phone}`"
+          class="btn btn-primary hidden px-5 py-3.5 xl:inline-flex"
+          :aria-label="`Hemen ara: ${site.phoneDisplay}`"
         >
-          {{ item.name }}
-        </NuxtLink>
-      </div>
-
-      <div class="flex items-center gap-3 relative z-[1001]">
-        <a 
-          href="tel:+905403003020" 
-          class="bg-blue-600 text-white px-4 py-2.5 rounded-xl text-sm font-black flex items-center gap-2 shadow-md active:scale-95 transition-transform"
-        >
-          <span class="hidden md:inline">0540 300 30 20</span>
-          <span class="md:hidden uppercase text-[11px]">Ara</span>
+          <AppIcon name="phone" size="h-4 w-4" />
+          <span class="num text-[13px]">{{ site.phoneDisplay }}</span>
         </a>
 
-        <button 
-          @click.stop="toggleMenu" 
-          type="button"
-          class="lg:hidden p-3 bg-slate-100 text-slate-900 rounded-xl active:bg-slate-200 pointer-events-auto"
+        <a
+          :href="`tel:${site.phone}`"
+          class="btn btn-primary inline-flex h-11 w-11 p-0 xl:hidden"
+          :aria-label="`Hemen ara: ${site.phoneDisplay}`"
         >
-          <svg v-if="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-            <path d="M4 6h16M4 12h16m-7 6h7" />
-          </svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-            <path d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <AppIcon name="phone" size="h-5 w-5" />
+        </a>
+
+        <button
+          type="button"
+          class="flex h-11 w-11 items-center justify-center border border-white/25 text-white transition-colors hover:border-amber-500 hover:text-amber-400 lg:hidden"
+          :aria-expanded="isMenuOpen"
+          aria-controls="mobil-menu"
+          aria-label="Menüyü aç"
+          @click="openMenu"
+        >
+          <AppIcon name="menu" size="h-6 w-6" />
         </button>
       </div>
     </nav>
 
-    <Transition name="slide">
-      <div v-if="isMenuOpen" class="fixed inset-0 z-[1100] bg-white flex flex-col lg:hidden">
-        <div class="flex items-center justify-between px-6 py-5 border-b border-slate-100">
-           <span class="font-black text-blue-600 uppercase tracking-widest">MENÜ</span>
-           <button @click="toggleMenu" class="p-2 bg-slate-100 rounded-full text-slate-900">
-             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-               <path d="M6 18L18 6M6 6l12 12" />
-             </svg>
-           </button>
-        </div>
+    <!-- Mobil menü -->
+    <Transition name="menu">
+      <div
+        v-if="isMenuOpen"
+        id="mobil-menu"
+        class="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-slate-950 text-white lg:hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobil menü"
+      >
+        <div class="hazard h-1 shrink-0" aria-hidden="true"></div>
 
-        <div class="flex flex-col p-8 gap-8">
-          <NuxtLink 
-            v-for="item in menuItems" 
-            :key="item.path" 
-            :to="item.path"
-            @click="toggleMenu"
-            class="text-4xl font-black text-slate-900 hover:text-blue-600 transition-colors"
+        <div class="container-x flex h-[70px] shrink-0 items-center justify-between border-b border-white/10">
+          <BrandLogo />
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center border border-white/25 text-white transition-colors hover:border-amber-500 hover:text-amber-400"
+            aria-label="Menüyü kapat"
+            @click="closeMenu"
           >
-            {{ item.name }}
-          </NuxtLink>
+            <AppIcon name="close" size="h-6 w-6" />
+          </button>
         </div>
 
-        <div class="mt-auto p-6">
-           <a href="tel:+905403003020" class="w-full bg-blue-600 text-white py-6 rounded-2xl font-black text-xl flex items-center justify-center gap-4 shadow-2xl">
-             📞 HEMEN YARDIM AL
-           </a>
+        <nav class="container-x flex flex-1 flex-col justify-center py-8" aria-label="Mobil menü">
+          <NuxtLink
+            v-for="item in navItems"
+            :key="item.path"
+            :to="item.path"
+            class="group flex items-center justify-between border-b border-white/10 py-5 transition-colors first:border-t"
+            :class="isActive(item.path) ? 'text-amber-400' : 'text-white hover:text-amber-400'"
+            @click="closeMenu"
+          >
+            <span class="font-display text-3xl font-black uppercase tracking-tight sm:text-4xl">
+              {{ item.name }}
+            </span>
+            <AppIcon
+              name="arrowRight"
+              size="h-5 w-5 transition-transform group-hover:translate-x-1"
+            />
+          </NuxtLink>
+        </nav>
+
+        <div class="container-x shrink-0 space-y-3 border-t border-white/10 py-6">
+          <a :href="`tel:${site.phone}`" class="btn btn-primary w-full px-6 py-4 text-base">
+            <AppIcon name="phone" size="h-5 w-5" />
+            <span class="num">{{ site.phoneDisplay }}</span>
+          </a>
+          <a
+            :href="whatsappUrl('Merhaba, yolda kaldım. Konumum: ')"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-light-outline w-full px-6 py-4"
+          >
+            <AppIcon name="whatsapp" size="h-5 w-5 text-[#25D366]" />
+            WhatsApp'tan Yaz
+          </a>
+          <p class="pt-1 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+            7/24 Kesintisiz Hizmet / Mezitli, Mersin
+          </p>
         </div>
       </div>
     </Transition>
   </header>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import { site, navItems, whatsappUrl } from '~/utils/site'
+
+const route = useRoute()
 const isMenuOpen = ref(false)
 
-const menuItems = [
-  { name: 'Anasayfa', path: '/' },
-  { name: 'Hakkımızda', path: '/hakkimizda' },
-  { name: 'Hizmetler', path: '/hizmetler' },
-  { name: 'Referanslar', path: '/referanslar' }
-]
+const isActive = (path: string) =>
+  path === '/' ? route.path === '/' : route.path.startsWith(path)
 
-const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value
-  document.body.style.overflow = isMenuOpen.value ? 'hidden' : ''
+const openMenu = () => {
+  isMenuOpen.value = true
 }
 
-watch(() => useRoute().path, () => {
+const closeMenu = () => {
   isMenuOpen.value = false
-  document.body.style.overflow = ''
+}
+
+const onKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') closeMenu()
+}
+
+watch(isMenuOpen, (open) => {
+  if (import.meta.client) {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
+  if (open) {
+    window.addEventListener('keydown', onKeydown)
+  } else {
+    window.removeEventListener('keydown', onKeydown)
+  }
+})
+
+watch(
+  () => route.fullPath,
+  () => closeMenu()
+)
+
+onBeforeUnmount(() => {
+  if (import.meta.client) {
+    document.body.style.overflow = ''
+    window.removeEventListener('keydown', onKeydown)
+  }
 })
 </script>
 
 <style scoped>
-.slide-enter-active, .slide-leave-active {
-  transition: all 0.4s ease-in-out;
+.menu-enter-active,
+.menu-leave-active {
+  transition: opacity 0.18s linear;
 }
-.slide-enter-from, .slide-leave-to {
-  transform: translateX(100%);
+
+.menu-enter-from,
+.menu-leave-to {
+  opacity: 0;
 }
-.router-link-active {
-  color: #2563eb !important;
+
+@media (max-width: 359px) {
+  .header-actions > a,
+  .header-actions > button {
+    width: 40px;
+    height: 40px;
+  }
 }
 </style>

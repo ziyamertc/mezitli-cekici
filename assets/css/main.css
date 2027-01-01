@@ -1,4 +1,119 @@
-/* assets/css/main.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-paper font-sans text-slate-800 antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    @apply bg-amber-500 text-slate-950;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  img {
+    @apply max-w-full;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-none font-mono text-[12px] font-semibold uppercase leading-none tracking-[0.12em] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-amber-500 text-slate-950 hover:bg-amber-400;
+  }
+
+  .btn-dark {
+    @apply bg-slate-950 text-white hover:bg-amber-500 hover:text-slate-950;
+  }
+
+  .btn-outline {
+    @apply border border-slate-950/25 text-slate-950 hover:border-slate-950 hover:bg-slate-950 hover:text-white;
+  }
+
+  .btn-light-outline {
+    @apply border border-white/25 text-white hover:border-white hover:bg-white hover:text-slate-950;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-amber-700;
+  }
+
+  .display {
+    @apply font-display font-black uppercase leading-[0.92] tracking-[-0.02em];
+  }
+
+  .hazard {
+    background-image: repeating-linear-gradient(-45deg, #FF5A1F 0 10px, #11100D 10px 20px);
+  }
+
+  .hazard-sm {
+    background-image: repeating-linear-gradient(-45deg, #FF5A1F 0 4px, #11100D 4px 8px);
+  }
+
+  .field-label {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500;
+  }
+
+  .num {
+    @apply font-num font-bold uppercase tabular-nums tracking-[0.04em];
+  }
+}
+
+/* Sayfa geçiş animasyonu */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.18s linear;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+/* Keskin kaydırma çubuğu */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F1E9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #11100D;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF5A1F;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

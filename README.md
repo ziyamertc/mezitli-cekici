@@ -1,75 +1,50 @@
-# Nuxt Minimal Starter
+# Mezitli Çekici — Web Sitesi
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Mersin / Mezitli bölgesinde 7/24 oto çekici, yol yardım ve araç kurtarma hizmeti sunan **Mezitli Çekici** için hazırlanmış statik Nuxt 4 sitesi.
 
-## Setup
+## Teknolojiler
 
-Make sure to install dependencies:
+- [Nuxt 4](https://nuxt.com) (statik üretim / `nitro.preset = 'static'`)
+- [Vue 3](https://vuejs.org) + Vue Router
+- [Tailwind CSS 3](https://tailwindcss.com) (`@nuxtjs/tailwindcss`)
+- Google Fonts: Archivo (başlıklar) + IBM Plex Sans (metin) + IBM Plex Mono (etiket ve butonlar)
+
+## Sayfalar
+
+| Yol | Açıklama |
+| --- | --- |
+| `/` | Ana sayfa: hero, hizmetler, neden biz, nasıl çalışır, hizmet bölgeleri, referans önizleme, SSS |
+| `/hizmetler` | 6 hizmet detayı + özel talepler |
+| `/hakkimizda` | Kurumsal tanıtım, değerler, istatistikler |
+| `/referanslar` | Kategori filtreli galeri + lightbox |
+| `/gizlilik-politikasi` | KVKK ve gizlilik politikası |
+
+## Kurulum
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev      # http://localhost:3000
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## Build & Yayın
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+npm run sitemap  # public/sitemap.xml dosyasını yeniden üretir (build ve generate öncesi otomatik çalışır)
+npm run generate # .output/public icinde statik site uretir
+npm run preview  # uretim onizlemesi
 ```
 
-## Production
+`public/_redirects` dosyası Netlify / Cloudflare Pages gibi platformlarda SPA yönlendirmesi için korunmuştur.
 
-Build the application for production:
+## Sitemap
 
-```bash
-# npm
-npm run build
+`scripts/generate-sitemap.mjs` tüm sayfaları ve referans görsellerini içeren `public/sitemap.xml` dosyasını güncel tarihle üretir. `prebuild` ve `pregenerate` kancalarıyla build öncesinde otomatik çalışır; `public/robots.txt` sitemap adresini göstermektedir.
 
-# pnpm
-pnpm build
+## İçerik Güncelleme
 
-# yarn
-yarn build
+İşletme bilgileri, telefon, hizmetler, hizmet bölgeleri, referanslar ve SSS içeriklerinin tamamı tek dosyada tutulur:
 
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- `utils/site.ts` — telefon, WhatsApp, sosyal medya, hizmetler, ilçeler, referanslar, SSS, değerler
+- `nuxt.config.ts` — genel SEO meta etiketleri, Google Fonts ve LocalBusiness (`AutoTowing`) JSON-LD şeması
+- `public/image/` — site görselleri (logo artık metin tabanlı `BrandLogo.vue` bileşeniyle gösterilir)
+- `public/og-image.jpg` — sosyal medya paylaşım görseli (1200x630)

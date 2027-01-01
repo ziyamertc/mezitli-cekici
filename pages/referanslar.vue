@@ -1,112 +1,216 @@
 <template>
-  <div class="bg-slate-50 min-h-screen pb-20">
-    <section class="bg-slate-900 py-20 px-6">
-      <div class="max-w-7xl mx-auto text-center">
-        <h1 class="text-4xl md:text-5xl font-black text-white mb-6">Operasyonel Kayıtlar</h1>
-        <p class="text-slate-400 max-w-2xl mx-auto text-lg font-medium">
-          Mezitli Çekici tarafından başarıyla tamamlanan bazı kurtarma ve taşıma operasyonlarına dair görseller.
-        </p>
-      </div>
-    </section>
+  <div>
+    <PageHero
+      eyebrow="Referanslar"
+      current="Referanslar"
+      description="Mezitli Çekici olarak gerçekleştirdiğimiz çekici, kurtarma ve taşıma hizmetlerinden fotoğraflar."
+    >
+      Sahadan <span class="text-amber-400">çalışmalarımız</span>
+    </PageHero>
 
-    <section class="py-16 px-6">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div v-for="(work, index) in works" :key="index" 
-             class="bg-white rounded-[2rem] overflow-hidden shadow-sm border border-slate-100 group hover:shadow-2xl transition-all duration-500">
-          
-          <div class="aspect-[4/3] bg-slate-200 overflow-hidden relative">
-            <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-            <img 
-              :src="work.image" 
-              :alt="work.title"
-              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-            >
-            <div class="absolute bottom-4 left-4 z-20">
-              <span class="bg-blue-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
-                {{ work.category }}
+    <section class="py-16 md:py-24">
+      <div class="container-x">
+        <!-- Kategori filtreleri -->
+        <div
+          class="flex flex-wrap items-center gap-x-6 border-b border-slate-950/15"
+          role="tablist"
+          aria-label="Kategori filtresi"
+        >
+          <button
+            v-for="category in categories"
+            :key="category"
+            type="button"
+            role="tab"
+            :aria-selected="activeCategory === category"
+            class="-mb-px border-b-2 px-0.5 py-3 font-mono text-[12px] font-medium uppercase tracking-[0.14em] transition-colors"
+            :class="
+              activeCategory === category
+                ? 'border-amber-500 text-slate-950'
+                : 'border-transparent text-slate-500 hover:text-slate-950'
+            "
+            @click="activeCategory = category"
+          >
+            {{ category }}
+          </button>
+        </div>
+
+        <!-- Galeri -->
+        <div class="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <button
+            v-for="work in filteredWorks"
+            :key="work.image"
+            type="button"
+            class="group block text-left"
+            @click="openWork(work)"
+          >
+            <div class="relative aspect-[4/3] cursor-zoom-in overflow-hidden bg-slate-100">
+              <img
+                :src="work.image"
+                :alt="work.title"
+                width="508"
+                height="381"
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+              <span
+                class="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center bg-slate-950 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              >
+                <AppIcon name="zoom" size="h-4 w-4" />
               </span>
             </div>
-          </div>
 
-          <div class="p-6">
-            <div class="flex items-center gap-2 text-slate-400 text-xs font-bold mb-3 uppercase tracking-tighter">
-              <span>📍 {{ work.location }}</span>
-              <span class="w-1 h-1 bg-slate-300 rounded-full"></span>
-              <span>{{ work.date }}</span>
+            <div class="flex items-center gap-2 border-b border-slate-950/15 py-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500">
+              <span class="text-amber-700">{{ work.category }}</span>
+              <span class="text-amber-600" aria-hidden="true">/</span>
+              <span>{{ work.location }}</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-2 leading-tight">
+            <h2 class="mt-3 font-display text-2xl font-black uppercase leading-[0.95] text-slate-950 transition-colors group-hover:text-amber-700">
               {{ work.title }}
-            </h3>
-            <p class="text-sm text-slate-500 leading-relaxed italic">
-              {{ work.description }}
-            </p>
-          </div>
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ work.description }}</p>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="px-6">
-      <div class="max-w-4xl mx-auto bg-slate-900 rounded-[2.5rem] p-12 text-center border border-slate-800 shadow-2xl relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 rounded-full blur-3xl"></div>
-        <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">Aracınız Güvenli Ellerde</h2>
-        <p class="text-slate-400 mb-8 font-medium italic">Profesyonel ekipman ve hasarsız taşıma prensibiyle her türlü zorlu operasyon başarıyla yönetilmektedir.</p>
-        <a href="tel:+905403003020" class="inline-flex items-center gap-3 bg-blue-600 text-white px-10 py-4 rounded-xl font-black hover:bg-blue-500 transition-all active:scale-95 shadow-xl shadow-blue-600/20">
-           📞 ŞİMDİ YARDIM ÇAĞIR
-        </a>
-      </div>
-    </section>
+    <CtaBand text="Aracınız için çekici veya yol yardım talebinizde 7/24 bize ulaşabilirsiniz." />
+
+    <!-- Lightbox -->
+    <Teleport to="body">
+      <Transition name="fade">
+        <div
+          v-if="selected"
+          class="fixed inset-0 z-[150] flex items-center justify-center bg-slate-950/95 p-4"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="selected.title"
+          @click.self="closeWork"
+        >
+          <div class="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto border border-white/15 bg-slate-950 text-white">
+            <button
+              type="button"
+              class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center border border-white/25 bg-slate-950 text-white transition-colors hover:border-amber-500 hover:text-amber-400"
+              aria-label="Görseli kapat"
+              @click="closeWork"
+            >
+              <AppIcon name="close" size="h-5 w-5" />
+            </button>
+
+            <div class="flex items-center justify-center bg-black">
+              <img
+                :src="selected.image"
+                :alt="selected.title"
+                class="max-h-[58vh] w-full object-contain"
+              />
+            </div>
+
+            <div class="p-6 md:p-8">
+              <div class="flex flex-wrap items-center gap-3 font-mono text-[10px] font-medium uppercase tracking-[0.16em]">
+                <span class="text-amber-400">{{ selected.category }}</span>
+                <span class="text-amber-500" aria-hidden="true">/</span>
+                <span class="text-white/60">{{ selected.location }}</span>
+              </div>
+              <h2 class="display mt-3 text-3xl text-white md:text-4xl">
+                {{ selected.title }}
+              </h2>
+              <p class="mt-3 max-w-2xl text-sm leading-relaxed text-white/70 md:text-base">
+                {{ selected.description }}
+              </p>
+              <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a :href="`tel:${site.phone}`" class="btn btn-primary px-6 py-3.5">
+                  <AppIcon name="phone" size="h-4 w-4" />
+                  <span class="num text-[14px]">{{ site.phoneDisplay }}</span>
+                </a>
+                <a
+                  :href="whatsappUrl('Merhaba, benzer bir taşıma için bilgi almak istiyorum.')"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-light-outline px-6 py-3.5"
+                >
+                  <AppIcon name="whatsapp" size="h-4 w-4 text-[#25D366]" />
+                  WhatsApp'tan Yaz
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
-<script setup>
-const works = [
-  {
-    title: 'Araç Kurtarma',
-    category: 'Oto Çekici',
-    location: 'Mersin',
-    date: '',
-    description: 'Traktör ve otomobil taşıma işlemimiz.',
-    image: '/image/resim3.png'
-  },
-  {
-    title: 'Araç Kurtarma',
-    category: 'Yol Yardım',
-    location: 'Mersin',
-    date: '',
-    description: 'Maddi hasarlı araç taşınma işlemi.',
-    image: '/image/resim4.png'
-  },
-  {
-    title: 'Lüks Araç Sevkiyatı',
-    category: 'Hassas Taşıma',
-    location: 'Mersin',
-    date: '',
-    description: 'Araç taşıma işlemi.',
-    image: '/image/resim5.png'
-  },
-  {
-    title: 'Sanayiye Araç Teslimi',
-    category: 'Oto Çekici',
-    location: 'Mersin',
-    date: '',
-    description: 'Arızalanan binek aracın, yetkili servise hasarsız bir şekilde nakli gerçekleştirilmiştir.',
-    image: '/image/resim6.png'
-  },
-  {
-    title: 'Gece Yarısı Yol Yardım Operasyonu',
-    category: 'Yol Yardım',
-    location: 'Mezitli Sahil',
-    date: '',
-    description: 'Lastik arızası sebebiyle mahsur kalan araca yerinde müdahale edilerek güvenli bölgeye sevki sağlanmıştır.',
-    image: '/image/resim8.png'
-  },
-  {
-    title: 'Vintage Araç Taşıma',
-    category: 'Hassas Taşıma',
-    location: 'Mersin',
-    date: '',
-    description: 'Vintage araçlarınızı güvenle taşıyoruz.',
-    image: '/image/resim7.png'
+<script setup lang="ts">
+import { site, whatsappUrl, works } from '~/utils/site'
+import type { Work } from '~/utils/site'
+
+const categories = ['Tümü', ...Array.from(new Set(works.map((work) => work.category)))]
+const activeCategory = ref('Tümü')
+const selected = ref<Work | null>(null)
+
+const filteredWorks = computed(() =>
+  activeCategory.value === 'Tümü'
+    ? works
+    : works.filter((work) => work.category === activeCategory.value)
+)
+
+const openWork = (work: Work) => {
+  selected.value = work
+}
+
+const closeWork = () => {
+  selected.value = null
+}
+
+const onKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') closeWork()
+}
+
+watch(selected, (work) => {
+  if (import.meta.client) {
+    document.body.style.overflow = work ? 'hidden' : ''
   }
-]
+})
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+  if (import.meta.client) document.body.style.overflow = ''
+})
+
+useHead({
+  title: 'Referanslar | Mezitli Çekici – Çekici ve Kurtarma Operasyonlarımız',
+  meta: [
+    {
+      name: 'description',
+      content:
+        "Mezitli Çekici ile tamamlanan oto çekici, yol yardım, kaza kurtarma ve hassas araç taşıma hizmetlerinden fotoğraflar. Mersin ve Mezitli'de tamamlanan çalışmalarımız."
+    },
+    {
+      property: 'og:title',
+      content: 'Referanslar | Mezitli Çekici – Çekici ve Kurtarma Operasyonlarımız'
+    },
+    {
+      property: 'og:description',
+      content: 'Mezitli Çekici ile tamamlanan çekici, kurtarma ve taşıma çalışmaları.'
+    },
+    { property: 'og:url', content: `${site.domain}/referanslar` },
+    { name: 'twitter:title', content: 'Referanslar | Mezitli Çekici' }
+  ],
+  link: [{ rel: 'canonical', href: `${site.domain}/referanslar` }]
+})
 </script>
+
+<style scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s linear;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>
