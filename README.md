@@ -14,10 +14,15 @@ Mersin / Mezitli bölgesinde 7/24 oto çekici, yol yardım ve araç kurtarma hiz
 | Yol | Açıklama |
 | --- | --- |
 | `/` | Ana sayfa: hero, hizmetler, neden biz, nasıl çalışır, hizmet bölgeleri, referans önizleme, SSS |
-| `/hizmetler` | 6 hizmet detayı + özel talepler |
+| `/hizmetler` | 6 hizmet özeti + özel talepler |
+| `/hizmetler/[slug]` | Hizmet detay sayfaları: açıklama, kapsam, SSS ve ilgili bölgeler |
+| `/bolgeler` | Mersin'in 13 ilçesi için hizmet bölgesi listesi |
+| `/bolgeler/[slug]` | İlçe bazlı hizmet sayfaları: yerel açıklama, hizmetler, SSS |
 | `/hakkimizda` | Kurumsal tanıtım, değerler, istatistikler |
 | `/referanslar` | Kategori filtreli galeri + lightbox |
 | `/gizlilik-politikasi` | KVKK ve gizlilik politikası |
+
+Hizmet ve ilçe sayfaları statik üretim sırasında `nitro.prerender.routes` listesiyle oluşturulur; yeni hizmet veya ilçe eklerken `utils/site.ts`, `nuxt.config.ts` ve `scripts/generate-sitemap.mjs` listeleri birlikte güncellenmelidir.
 
 ## Kurulum
 
@@ -34,7 +39,7 @@ npm run generate # .output/public icinde statik site uretir
 npm run preview  # uretim onizlemesi
 ```
 
-`public/_redirects` dosyası Netlify / Cloudflare Pages gibi platformlarda SPA yönlendirmesi için korunmuştur.
+`public/_redirects` dosyası Netlify üzerinde bilinmeyen adresleri `404.html` sayfasına 404 durum koduyla yönlendirir.
 
 ## Sitemap
 
@@ -45,6 +50,7 @@ npm run preview  # uretim onizlemesi
 İşletme bilgileri, telefon, hizmetler, hizmet bölgeleri, referanslar ve SSS içeriklerinin tamamı tek dosyada tutulur:
 
 - `utils/site.ts` — telefon, WhatsApp, sosyal medya, hizmetler, ilçeler, referanslar, SSS, değerler
-- `nuxt.config.ts` — genel SEO meta etiketleri, Google Fonts ve LocalBusiness (`AutoTowing`) JSON-LD şeması
+- `nuxt.config.ts` — genel SEO meta etiketleri, Google Fonts, `AutomotiveBusiness` ve `WebSite` JSON-LD şemaları, prerender rotaları
+- `components/PageHero.vue` — sayfa başlığı, ara kayıt (breadcrumb) ve buna bağlı `BreadcrumbList` JSON-LD şeması
 - `public/image/` — site görselleri (logo artık metin tabanlı `BrandLogo.vue` bileşeniyle gösterilir)
 - `public/og-image.jpg` — sosyal medya paylaşım görseli (1200x630)

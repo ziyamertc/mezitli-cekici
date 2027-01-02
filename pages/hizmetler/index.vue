@@ -3,6 +3,7 @@
     <PageHero
       eyebrow="Hizmetlerimiz"
       current="Hizmetler"
+      path="/hizmetler"
       description="Mersin genelinde farklı araç ve ihtiyaç durumlarına yönelik platformlu çekici ve yol yardım hizmetleri sunuyoruz."
     >
       Çekici ve <span class="text-amber-400">yol yardım</span> hizmetleri
@@ -25,6 +26,13 @@
               <h2 class="display mt-3 text-3xl text-slate-950 md:text-4xl">
                 {{ service.title }}
               </h2>
+              <NuxtLink
+                :to="`/hizmetler/${service.slug}`"
+                class="mt-5 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-700 transition-colors hover:text-slate-950"
+              >
+                Hizmet Detayı
+                <AppIcon name="arrowRight" size="h-4 w-4" />
+              </NuxtLink>
             </div>
 
             <div class="lg:col-span-8">
@@ -117,6 +125,27 @@ const specialRequests = [
   }
 ]
 
+const serviceListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': `${site.domain}/hizmetler#services`,
+  name: 'Mezitli Çekici Hizmetleri',
+  itemListElement: services.map((service, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `${site.domain}/hizmetler/${service.slug}`,
+    item: {
+      '@type': 'Service',
+      '@id': `${site.domain}/hizmetler/${service.slug}#service`,
+      name: service.title,
+      description: service.desc,
+      serviceType: service.title,
+      provider: { '@id': `${site.domain}/#business` },
+      areaServed: { '@type': 'State', name: 'Mersin' }
+    }
+  }))
+}
+
 useHead({
   title: 'Hizmetlerimiz | Mezitli Çekici – 7/24 Oto Çekici ve Yol Yardım',
   meta: [
@@ -136,6 +165,12 @@ useHead({
     { property: 'og:url', content: `${site.domain}/hizmetler` },
     { name: 'twitter:title', content: 'Hizmetlerimiz | Mezitli Çekici' }
   ],
-  link: [{ rel: 'canonical', href: `${site.domain}/hizmetler` }]
+  link: [{ rel: 'canonical', href: `${site.domain}/hizmetler` }],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify(serviceListSchema)
+    }
+  ]
 })
 </script>

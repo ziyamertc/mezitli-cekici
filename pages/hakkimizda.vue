@@ -3,6 +3,7 @@
     <PageHero
       eyebrow="Kurumsal"
       current="Hakkımızda"
+      path="/hakkimizda"
       description="Mezitli merkezli hizmet anlayışımız; modern ekipmanımız ve bölge bilgimizle Mersin genelinde 7/24 oto çekici ve yol yardım desteği sunar."
     >
       Mezitli merkezli <span class="text-amber-400">çekici ve yol yardım</span> hizmeti

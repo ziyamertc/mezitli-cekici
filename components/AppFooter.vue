@@ -50,7 +50,7 @@
           <ul class="mt-5 space-y-3 text-sm text-white/65">
             <li v-for="service in services" :key="service.slug">
               <NuxtLink
-                :to="`/hizmetler#${service.slug}`"
+                :to="`/hizmetler/${service.slug}`"
                 class="transition-colors hover:text-amber-400"
               >
                 {{ service.title }}
@@ -71,8 +71,8 @@
               </NuxtLink>
             </li>
             <li>
-              <NuxtLink to="/gizlilik-politikasi" class="transition-colors hover:text-amber-400">
-                Gizlilik Politikası
+              <NuxtLink to="/bolgeler" class="transition-colors hover:text-amber-400">
+                Hizmet Bölgeleri
               </NuxtLink>
             </li>
           </ul>

@@ -11,7 +11,7 @@
             </p>
 
             <h1 class="display mt-6 text-[34px] text-white min-[360px]:text-[40px] sm:text-[54px] lg:text-[62px] xl:text-[72px]">
-              7/24 çekici ve<br />
+              7/24 çekici ve<br />{{ ' ' }}
               <span class="text-amber-400">yol yardım</span> hizmeti
             </h1>
 
@@ -102,7 +102,7 @@
           <NuxtLink
             v-for="(service, index) in services"
             :key="service.slug"
-            :to="`/hizmetler#${service.slug}`"
+            :to="`/hizmetler/${service.slug}`"
             class="group grid gap-3 border-b border-slate-950/15 py-6 transition-colors hover:bg-white md:grid-cols-12 md:items-start md:gap-6 md:px-4 md:py-7"
           >
             <div class="flex items-center md:col-span-1">
@@ -219,6 +219,14 @@
               Mezitli merkez olmak üzere Mersin'in tüm ilçelerine 7/24 çekici ve yol yardım hizmeti veriyoruz.
               Şehirler arası araç nakli talepleriniz için de bize ulaşabilirsiniz.
             </p>
+            <p class="mt-4 leading-relaxed text-slate-600">
+              D400 sahil yolu, Mersin-Adana otoyolu, O-51 ve O-52 bağlantıları ile D715 güzergâhında kalan
+              araçlara konumuna göre en uygun çekici yönlendirilir. İlçenize ait hizmet detaylarını
+              <NuxtLink to="/bolgeler" class="font-semibold text-amber-700 underline decoration-amber-500/50 underline-offset-2 hover:text-slate-950">
+                hizmet bölgeleri
+              </NuxtLink>
+              sayfasından inceleyebilirsiniz.
+            </p>
 
             <div class="mt-8 border-l-2 border-amber-500 pl-5">
               <p class="field-label">Bize ulaşın</p>
@@ -241,11 +249,16 @@
             <ul class="grid grid-cols-2 gap-x-8 border-t border-slate-950/15 sm:grid-cols-3">
               <li
                 v-for="district in districts"
-                :key="district"
-                class="flex items-center gap-2.5 border-b border-slate-950/10 py-3.5 font-display text-lg font-bold uppercase tracking-wide text-slate-900"
+                :key="district.slug"
+                class="border-b border-slate-950/10 py-3.5"
               >
-                <span class="h-px w-3 shrink-0 bg-amber-500" aria-hidden="true"></span>
-                {{ district }}
+                <NuxtLink
+                  :to="`/bolgeler/${district.slug}`"
+                  class="inline-flex items-center gap-2.5 font-display text-lg font-bold uppercase tracking-wide text-slate-900 transition-colors hover:text-amber-700"
+                >
+                  <span class="h-px w-3 shrink-0 bg-amber-500" aria-hidden="true"></span>
+                  {{ district.name }}
+                </NuxtLink>
               </li>
             </ul>
 
@@ -257,6 +270,13 @@
                   <span class="whitespace-nowrap">{{ place }}</span>{{ ' ' }}
                 </template>
               </p>
+              <NuxtLink
+                to="/bolgeler"
+                class="mt-5 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-700 transition-colors hover:text-slate-950"
+              >
+                Tüm Hizmet Bölgeleri
+                <AppIcon name="arrowRight" size="h-4 w-4" />
+              </NuxtLink>
             </div>
           </div>
         </div>

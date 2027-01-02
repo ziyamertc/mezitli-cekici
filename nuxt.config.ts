@@ -5,16 +5,23 @@ const OG_IMAGE = `${SITE_URL}/og-image.jpg`
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'AutoTowing',
+  '@type': 'AutomotiveBusiness',
   '@id': `${SITE_URL}/#business`,
   name: site.name,
   alternateName: site.legalName,
+  additionalType: 'https://en.wikipedia.org/wiki/Towing',
   description:
     "Mezitli ve Mersin genelinde 7/24 profesyonel oto çekici, yol yardım ve araç kurtarma hizmeti. Platformlu çekicilerle hasarsız taşıma.",
   url: SITE_URL,
   telephone: site.phone,
   priceRange: '₺₺',
-  image: [`${SITE_URL}/image/resim1.png`],
+  image: [
+    `${SITE_URL}/image/resim1.png`,
+    `${SITE_URL}/image/resim2.png`,
+    `${SITE_URL}/image/resim4.png`,
+    `${SITE_URL}/image/resim5.png`
+  ],
+  logo: `${SITE_URL}/image/logo.png`,
   address: {
     '@type': 'PostalAddress',
     addressLocality: site.address.locality,
@@ -26,11 +33,18 @@ const localBusinessSchema = {
     latitude: site.geo.lat,
     longitude: site.geo.lng
   },
-  areaServed: districts.map((name) => ({
+  areaServed: districts.map((district) => ({
     '@type': 'Place',
-    name,
+    name: district.name,
     containedInPlace: { '@type': 'AdministrativeArea', name: 'Mersin' }
   })),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: site.phone,
+    contactType: 'customer service',
+    areaServed: 'TR',
+    availableLanguage: 'Turkish'
+  },
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -65,6 +79,29 @@ const localBusinessSchema = {
   }
 }
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: site.name,
+  description:
+    "Mezitli ve Mersin genelinde 7/24 oto çekici, yol yardım ve araç kurtarma hizmeti.",
+  inLanguage: 'tr-TR',
+  publisher: { '@id': `${SITE_URL}/#business` }
+}
+
+const prerenderRoutes = [
+  '/',
+  '/hizmetler',
+  ...services.map((service) => `/hizmetler/${service.slug}`),
+  '/bolgeler',
+  ...districts.map((district) => `/bolgeler/${district.slug}`),
+  '/hakkimizda',
+  '/referanslar',
+  '/gizlilik-politikasi'
+]
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-04-03',
 
@@ -89,7 +126,7 @@ export default defineNuxtConfig({
         {
           name: 'keywords',
           content:
-            'mezitli çekici, mersin oto kurtarma, mezitli yol yardım, mersin çekici, tarsus çekici, toroslar çekici, erdemli çekici, silifke çekici, anamur çekici, mut çekici, çekici numarası, 7/24 çekici mersin, acil yol yardım, kuyuluk çekici, davultepe çekici, huzurkent çekici, en yakın çekici, mezitli oto çekici, mersin araç çekme'
+            'mezitli çekici, mersin oto kurtarma, mezitli yol yardım, mersin çekici, mersin oto çekici, mersin araç çekme, tarsus çekici, toroslar çekici, yenişehir çekici, akdeniz çekici, erdemli çekici, silifke çekici, anamur çekici, mut çekici, bozyazı çekici, aydıncık çekici, gülnar çekici, çamlıyayla çekici, çekici numarası, 7/24 çekici mersin, acil yol yardım, mersin yol yardım, mersin motosiklet taşıma, mersin kaza kurtarma, mersin lüks araç taşıma, mersin şehirler arası araç taşıma, kuyuluk çekici, davultepe çekici, huzurkent çekici, en yakın çekici'
         },
         { name: 'robots', content: 'index, follow, max-image-preview:large' },
         { name: 'author', content: site.name },
@@ -140,6 +177,10 @@ export default defineNuxtConfig({
         {
           type: 'application/ld+json',
           innerHTML: JSON.stringify(localBusinessSchema)
+        },
+        {
+          type: 'application/ld+json',
+          innerHTML: JSON.stringify(websiteSchema)
         }
       ]
     },
@@ -147,7 +188,11 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    preset: 'static'
+    preset: 'static',
+    prerender: {
+      crawlLinks: true,
+      routes: prerenderRoutes
+    }
   },
 
   vite: {

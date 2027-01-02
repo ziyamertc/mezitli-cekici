@@ -3,31 +3,192 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mezitlicekici.com/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://mezitlicekici.com/image/resim1.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://mezitlicekici.com/image/resim2.png</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/hizmetler</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/hizmetler/oto-cekici</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://mezitlicekici.com/image/resim1.png</image:loc>
     </image:image>
   </url>
 
   <url>
-    <loc>https://mezitlicekici.com/hizmetler</loc>
-    <lastmod>2027-01-01</lastmod>
+    <loc>https://mezitlicekici.com/hizmetler/motosiklet-tasima</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mezitlicekici.com/image/resim2.png</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/hizmetler/yol-yardim</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mezitlicekici.com/image/resim8.png</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/hizmetler/kaza-acil-kurtarma</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mezitlicekici.com/image/resim4.png</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/hizmetler/hassas-luks-tasima</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mezitlicekici.com/image/resim5.png</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/hizmetler/sehirler-arasi-nakil</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mezitlicekici.com/image/resim2.png</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/mezitli</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/yenisehir</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/toroslar</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/akdeniz</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/tarsus</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/erdemli</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/silifke</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/anamur</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/mut</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/bozyazi</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/aydincik</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/gulnar</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mezitlicekici.com/bolgeler/camliyayla</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://mezitlicekici.com/hakkimizda</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://mezitlicekici.com/referanslar</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -58,7 +219,7 @@
 
   <url>
     <loc>https://mezitlicekici.com/gizlilik-politikasi</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

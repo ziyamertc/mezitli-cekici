@@ -3,9 +3,15 @@
     <div class="container-x py-12 md:py-16 lg:py-20">
       <nav
         aria-label="Sayfa yolu"
-        class="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white/60"
+        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white/60"
       >
         <NuxtLink to="/" class="transition-colors hover:text-amber-400">Ana Sayfa</NuxtLink>
+        <template v-if="parentName && parentPath">
+          <span class="text-amber-500" aria-hidden="true">/</span>
+          <NuxtLink :to="parentPath" class="transition-colors hover:text-amber-400">
+            {{ parentName }}
+          </NuxtLink>
+        </template>
         <span class="text-amber-500" aria-hidden="true">/</span>
         <span class="text-amber-400">{{ current }}</span>
       </nav>
@@ -30,12 +36,57 @@
 </template>
 
 <script setup lang="ts">
-withDefaults(
+import { site } from '~/utils/site'
+
+const props = withDefaults(
   defineProps<{
     eyebrow: string
     current: string
     description?: string
+    parentName?: string
+    parentPath?: string
+    path?: string
   }>(),
-  { description: '' }
+  { description: '', parentName: '', parentPath: '', path: '' }
 )
+
+if (props.path) {
+  const items = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Ana Sayfa',
+      item: `${site.domain}/`
+    }
+  ]
+
+  if (props.parentName && props.parentPath) {
+    items.push({
+      '@type': 'ListItem',
+      position: items.length + 1,
+      name: props.parentName,
+      item: `${site.domain}${props.parentPath}`
+    })
+  }
+
+  items.push({
+    '@type': 'ListItem',
+    position: items.length + 1,
+    name: props.current,
+    item: `${site.domain}${props.path}`
+  })
+
+  useHead({
+    script: [
+      {
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: items
+        })
+      }
+    ]
+  })
+}
 </script>

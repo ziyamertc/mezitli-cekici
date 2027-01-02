@@ -12,18 +12,60 @@ const lastmod = [
   String(now.getDate()).padStart(2, '0')
 ].join('-')
 
+// Slug listeleri utils/site.ts ile ayni tutulmalidir.
+const serviceRoutes = [
+  { slug: 'oto-cekici', image: '/image/resim1.png' },
+  { slug: 'motosiklet-tasima', image: '/image/resim2.png' },
+  { slug: 'yol-yardim', image: '/image/resim8.png' },
+  { slug: 'kaza-acil-kurtarma', image: '/image/resim4.png' },
+  { slug: 'hassas-luks-tasima', image: '/image/resim5.png' },
+  { slug: 'sehirler-arasi-nakil', image: '/image/resim2.png' }
+]
+
+const districtSlugs = [
+  'mezitli',
+  'yenisehir',
+  'toroslar',
+  'akdeniz',
+  'tarsus',
+  'erdemli',
+  'silifke',
+  'anamur',
+  'mut',
+  'bozyazi',
+  'aydincik',
+  'gulnar',
+  'camliyayla'
+]
+
 const routes = [
   {
     path: '/',
-    changefreq: 'daily',
+    changefreq: 'weekly',
     priority: '1.0',
-    images: ['/image/resim1.png']
+    images: ['/image/resim1.png', '/image/resim2.png']
   },
   {
     path: '/hizmetler',
     changefreq: 'weekly',
     priority: '0.9'
   },
+  ...serviceRoutes.map((service) => ({
+    path: `/hizmetler/${service.slug}`,
+    changefreq: 'weekly',
+    priority: '0.8',
+    images: [service.image]
+  })),
+  {
+    path: '/bolgeler',
+    changefreq: 'weekly',
+    priority: '0.8'
+  },
+  ...districtSlugs.map((slug) => ({
+    path: `/bolgeler/${slug}`,
+    changefreq: 'weekly',
+    priority: slug === 'mezitli' ? '0.8' : '0.7'
+  })),
   {
     path: '/hakkimizda',
     changefreq: 'monthly',

@@ -3,6 +3,7 @@
     <PageHero
       eyebrow="Yasal"
       current="Gizlilik Politikası"
+      path="/gizlilik-politikasi"
       description="Mezitli Çekici olarak kişisel verilerinizin güvenliğine ve gizliliğine büyük önem veriyoruz."
     >
       Gizlilik Politikası <span class="text-amber-400">ve KVKK</span>

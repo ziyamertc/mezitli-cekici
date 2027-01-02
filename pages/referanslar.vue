@@ -3,6 +3,7 @@
     <PageHero
       eyebrow="Referanslar"
       current="Referanslar"
+      path="/referanslar"
       description="Mezitli Çekici olarak gerçekleştirdiğimiz çekici, kurtarma ve taşıma hizmetlerinden fotoğraflar."
     >
       Sahadan <span class="text-amber-400">çalışmalarımız</span>
